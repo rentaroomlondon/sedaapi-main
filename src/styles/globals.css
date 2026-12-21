@@ -120,7 +120,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .scope canvas{display:block;width:100%;height:auto;aspect-ratio:16/10;max-height:56vh;object-fit:contain;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
 .lanes{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;padding-top:12px}
 @media(max-width:480px){.lanes{grid-template-columns:repeat(3,1fr)}}
-.lane{font-family:var(--font-body);font-size:.82rem;padding:8px 4px;border:1px solid #2b2663;border-radius:5px;text-align:center;color:#8f90bb;transition:all .4s}
+/* same font and color as the hero ticker (.lede); size scales so "Enterprise" fits one row of 6 */
+.lane{font-family:var(--font-body);font-size:clamp(.72rem,.95vw,.95rem);padding:8px 4px;border:1px solid #2b2663;border-radius:5px;text-align:center;color:var(--hero-muted);transition:all .4s}
 .lane.on{border-color:#19b4f5;color:#04122a;background:#19b4f5;box-shadow:0 0 18px -2px rgba(25,180,245,.7)}
 
 /* marquee */
