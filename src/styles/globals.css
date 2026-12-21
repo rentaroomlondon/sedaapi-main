@@ -11,10 +11,10 @@
   color-scheme:dark;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:76px;overflow-x:hidden;overflow-x:clip;max-width:100%}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
 body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:16px;line-height:1.6;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
-  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);overflow-x:hidden;overflow-x:clip;max-width:100%}
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);overflow-x:hidden}
 a{color:var(--accent)}
 h1,h2,h3{font-family:var(--font-display);text-wrap:balance;line-height:1.08;margin:0}
 h2{font-size:clamp(1.9rem,4vw,2.9rem);font-weight:800;letter-spacing:-.02em}
@@ -93,9 +93,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 @keyframes drift{to{transform:translate(-60px,50px) scale(1.15)}}
 .gridbg{position:absolute;inset:0;background-image:linear-gradient(rgba(120,116,190,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(120,116,190,.08) 1px,transparent 1px);background-size:48px 48px;mask-image:radial-gradient(ellipse at 60% 40%,#000 30%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse at 60% 40%,#000 30%,transparent 75%);pointer-events:none}
 .hero-grid{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
-@media(max-width:900px){.hero-grid{grid-template-columns:minmax(0,1fr)}}
-.hero-grid>*{min-width:0}
-.hero h1{overflow-wrap:break-word}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr}}
 .pill-live{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:#4cc8ff;border:1px solid var(--hero-line);background:rgba(25,180,245,.06);padding:6px 12px;border-radius:999px}
 .pill-live::before{content:"";width:7px;height:7px;border-radius:50%;background:#3ccf91;box-shadow:0 0 0 0 rgba(60,207,145,.6);animation:ping 2s infinite}
 @keyframes ping{70%{box-shadow:0 0 0 8px rgba(60,207,145,0)}100%{box-shadow:0 0 0 0 rgba(60,207,145,0)}}
@@ -119,9 +117,10 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 @keyframes pop{from{opacity:0;transform:translateY(30px) scale(.97)}to{opacity:1;transform:none}}
 .scope canvas{display:block;width:100%;height:auto;aspect-ratio:16/10;max-height:56vh;object-fit:contain;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
 .lanes{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;padding-top:12px}
-@media(max-width:480px){.lanes{grid-template-columns:repeat(3,1fr)}}
-/* same font and color as the hero ticker (.lede); size scales so "Enterprise" fits one row of 6 */
-.lane{font-family:var(--font-body);font-size:clamp(.72rem,.95vw,.95rem);padding:8px 4px;border:1px solid #2b2663;border-radius:5px;text-align:center;color:var(--hero-muted);transition:all .4s}
+/* 3 columns where 6 would squeeze the 1.1rem labels (half-width hero, or small phones) */
+@media(max-width:480px),(min-width:901px) and (max-width:1280px){.lanes{grid-template-columns:repeat(3,1fr)}}
+/* same type as the hero ticker (.lede): body font, 1.1rem, hero-muted */
+.lane{font-family:var(--font-body);font-size:1.1rem;padding:8px 4px;border:1px solid #2b2663;border-radius:5px;text-align:center;color:var(--hero-muted);transition:all .4s}
 .lane.on{border-color:#19b4f5;color:#04122a;background:#19b4f5;box-shadow:0 0 18px -2px rgba(25,180,245,.7)}
 
 /* marquee */
